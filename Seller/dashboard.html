@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="hisab.co seller dashboard for managing social commerce orders, customers, payments, and analytics.">
+  <title>hisab.co | Seller Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-top">
+        <a class="brand" href="#dashboard" aria-label="hisab.co seller dashboard">
+          <span class="brand-mark">h</span>
+          <span>hisab.co</span>
+        </a>
+        <button class="icon-button close-sidebar" type="button" aria-label="Close navigation" data-close-sidebar>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Seller dashboard navigation">
+        <button class="nav-item is-active" type="button" data-view-target="dashboard">
+          <span>⌂</span>
+          Dashboard
+        </button>
+        <button class="nav-item" type="button" data-view-target="orders">
+          <span>□</span>
+          Orders
+        </button>
+        <button class="nav-item" type="button" data-view-target="customers">
+          <span>◇</span>
+          Customer CRM
+        </button>
+        <button class="nav-item" type="button" data-view-target="payments">
+          <span>₹</span>
+          Payments
+        </button>
+        <button class="nav-item" type="button" data-view-target="analytics">
+          <span>↗</span>
+          Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="eyebrow">Today</span>
+        <strong>43 orders ready to ship</strong>
+        <p>Keep Instagram and WhatsApp orders moving without losing customer context.</p>
+      </div>
+    </aside>
+
+    <div class="overlay" data-overlay></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" type="button" aria-label="Open navigation" data-open-sidebar>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="eyebrow">Seller Workspace</p>
+          <h1 data-page-title>Dashboard Overview</h1>
+        </div>
+        <div class="seller-chip" aria-label="Current seller">
+          <span>SK</span>
+          <div>
+            <strong>Sana Klothing</strong>
+            <small>@sana.klothing</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="view is-active" id="dashboard" data-view data-title="Dashboard Overview">
+        <div class="metrics-grid" data-metrics></div>
+
+        <div class="content-grid">
+          <article class="panel panel-large">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Revenue</span>
+                <h2>Weekly sales performance</h2>
+              </div>
+              <span class="status-pill">Live sample</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="salesChart" aria-label="Weekly revenue chart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Pipeline</span>
+                <h2>Order status</h2>
+              </div>
+            </div>
+            <div class="chart-box chart-box-small">
+              <canvas id="statusChart" aria-label="Order status chart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Priority</span>
+              <h2>Recent orders</h2>
+            </div>
+            <button class="text-button" type="button" data-view-target="orders">View all</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody data-recent-orders></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="orders" data-view data-title="Orders">
+        <article class="panel">
+          <div class="panel-header panel-header-stack">
+            <div>
+              <span class="eyebrow">Order Management</span>
+              <h2>Orders table</h2>
+            </div>
+            <div class="toolbar">
+              <label class="search-field">
+                <span>Search orders</span>
+                <input type="search" placeholder="Search customer, order, product" data-order-search>
+              </label>
+              <label class="select-field">
+                <span>Status</span>
+                <select data-status-filter>
+                  <option value="all">All statuses</option>
+                  <option value="New">New</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Pending Payment">Pending Payment</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>Channel</span>
+                <select data-channel-filter>
+                  <option value="all">All channels</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Channel</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody data-orders-table></tbody>
+            </table>
+          </div>
+          <p class="empty-state" data-orders-empty hidden>No orders match the current search.</p>
+        </article>
+      </section>
+
+      <section class="view" id="customers" data-view data-title="Customer CRM">
+        <div class="crm-grid" data-customer-cards></div>
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Customer CRM</span>
+              <h2>Customer records</h2>
+            </div>
+            <label class="search-field compact-search">
+              <span>Search customers</span>
+              <input type="search" placeholder="Search name, handle, city" data-customer-search>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Contact</th>
+                  <th>City</th>
+                  <th>Orders</th>
+                  <th>Lifetime Value</th>
+                  <th>Last Order</th>
+                </tr>
+              </thead>
+              <tbody data-customers-table></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="payments" data-view data-title="Payments">
+        <div class="metrics-grid payments-metrics" data-payment-metrics></div>
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Collections</span>
+              <h2>Payment tracker</h2>
+            </div>
+            <label class="select-field compact-select">
+              <span>Payment status</span>
+              <select data-payment-filter>
+                <option value="all">All payments</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Due Date</th>
+                </tr>
+              </thead>
+              <tbody data-payments-table></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="analytics" data-view data-title="Analytics">
+        <div class="content-grid">
+          <article class="panel panel-large">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Channels</span>
+                <h2>Instagram vs WhatsApp</h2>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="channelChart" aria-label="Channel comparison chart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Products</span>
+                <h2>Top sellers</h2>
+              </div>
+            </div>
+            <div class="top-list" data-top-products></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Insights</span>
+              <h2>Business health</h2>
+            </div>
+          </div>
+          <div class="insight-grid" data-insights></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="order-modal" data-order-modal aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Order Details</p>
+        <h2 id="modalTitle" data-modal-order-id>Order</h2>
+      </div>
+      <button class="icon-button modal-close" type="button" aria-label="Close order details" data-modal-close>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="modal-body" data-modal-body></div>
+  </dialog>
+</body>
+</html>

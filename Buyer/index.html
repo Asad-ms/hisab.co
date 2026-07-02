@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Place your order through a clean hisab.co buyer portal for Instagram and WhatsApp sellers.">
+  <title>hisab.co | Buyer Order Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro-panel" aria-label="Order portal introduction">
+      <div class="brand">
+        <span class="brand-mark">h</span>
+        <span>hisab.co</span>
+      </div>
+      <div>
+        <p class="eyebrow">Buyer Portal</p>
+        <h1>Complete your order in a few simple steps.</h1>
+        <p class="intro-copy">
+          Share customer, product, delivery, and payment details so your seller can confirm and process the order without back-and-forth messages.
+        </p>
+      </div>
+      <div class="trust-grid">
+        <div>
+          <strong>5</strong>
+          <span>guided steps</span>
+        </div>
+        <div>
+          <strong>Secure</strong>
+          <span>review before submit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card" aria-label="Multi-step order form">
+      <div class="form-header">
+        <div>
+          <p class="eyebrow">Order details</p>
+          <h2 data-step-title>Customer Details</h2>
+        </div>
+        <span class="step-count" data-step-count>Step 1 of 5</span>
+      </div>
+
+      <ol class="progress" aria-label="Order progress">
+        <li class="progress-step is-active" data-progress-step>
+          <span>1</span>
+          <strong>Customer</strong>
+        </li>
+        <li class="progress-step" data-progress-step>
+          <span>2</span>
+          <strong>Products</strong>
+        </li>
+        <li class="progress-step" data-progress-step>
+          <span>3</span>
+          <strong>Delivery</strong>
+        </li>
+        <li class="progress-step" data-progress-step>
+          <span>4</span>
+          <strong>Payment</strong>
+        </li>
+        <li class="progress-step" data-progress-step>
+          <span>5</span>
+          <strong>Review</strong>
+        </li>
+      </ol>
+
+      <form id="orderForm" novalidate>
+        <section class="form-step is-active" data-step data-title="Customer Details">
+          <div class="step-heading">
+            <h3>Customer Details</h3>
+            <p>Tell the seller how to contact you and match your order with your social profile.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" name="fullName" placeholder="Ayesha Khan" autocomplete="name" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" name="phone" placeholder="9876543210" inputmode="tel" autocomplete="tel" required pattern="^[0-9+\-\s()]{7,15}$">
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Instagram Username</span>
+              <input type="text" name="instagram" placeholder="@yourusername" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>WhatsApp Number</span>
+              <input type="tel" name="whatsapp" placeholder="9876543210" inputmode="tel" required pattern="^[0-9+\-\s()]{7,15}$">
+              <small class="error-message"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-step" data-step data-title="Product Details">
+          <div class="step-heading">
+            <h3>Product Details</h3>
+            <p>Add the item you want to order with quantity, price, and any important notes.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field field-wide">
+              <span>Product Name</span>
+              <input type="text" name="productName" placeholder="Cotton kurti set" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Quantity</span>
+              <input type="number" name="quantity" placeholder="1" min="1" step="1" inputmode="numeric" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Price</span>
+              <input type="number" name="price" placeholder="1299" min="1" step="0.01" inputmode="decimal" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field field-wide">
+              <span>Notes</span>
+              <textarea name="notes" rows="4" placeholder="Size, color, product link, customization, or special instructions" required></textarea>
+              <small class="error-message"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-step" data-step data-title="Delivery Address">
+          <div class="step-heading">
+            <h3>Delivery Address</h3>
+            <p>Enter the complete delivery address to avoid delays during dispatch.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>House</span>
+              <input type="text" name="house" placeholder="Flat 204, Rose Apartments" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Street</span>
+              <input type="text" name="street" placeholder="MG Road" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>City</span>
+              <input type="text" name="city" placeholder="Mumbai" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>State</span>
+              <input type="text" name="state" placeholder="Maharashtra" required>
+              <small class="error-message"></small>
+            </label>
+
+            <label class="field">
+              <span>Pincode</span>
+              <input type="text" name="pincode" placeholder="400001" inputmode="numeric" maxlength="6" required pattern="^[0-9]{6}$">
+              <small class="error-message"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-step" data-step data-title="Payment">
+          <div class="step-heading">
+            <h3>Payment</h3>
+            <p>Choose the payment status that matches your order with the seller.</p>
+          </div>
+
+          <fieldset class="payment-options">
+            <legend>Payment status</legend>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Paid" required>
+              <span>
+                <strong>Paid</strong>
+                <small>Payment has already been completed.</small>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Pending" required>
+              <span>
+                <strong>Pending</strong>
+                <small>Payment will be completed after seller confirmation.</small>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Cash on Delivery" required>
+              <span>
+                <strong>Cash on Delivery</strong>
+                <small>Pay when the order is delivered.</small>
+              </span>
+            </label>
+            <small class="error-message payment-error" data-payment-error></small>
+          </fieldset>
+        </section>
+
+        <section class="form-step" data-step data-title="Review Screen">
+          <div class="step-heading">
+            <h3>Review Screen</h3>
+            <p>Check your order carefully before sending it to the seller.</p>
+          </div>
+
+          <div class="review-grid" data-review></div>
+          <div class="success-note" data-success hidden>
+            Your order details are ready for the seller. You can now share this confirmation through their preferred channel.
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="button button-secondary" type="button" data-prev>Previous</button>
+          <button class="button button-primary" type="button" data-next>Next</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
